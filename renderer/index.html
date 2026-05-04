@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self' blob:;" />
+  <title>PDF Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <button id="btn-add" class="primary">+ 新增圖片 / PDF</button>
+    <button id="btn-add-divider">+ 分隔頁</button>
+    <button id="btn-delete-selected" disabled>刪除選取</button>
+    <button id="btn-clear">清空</button>
+    <span class="spacer"></span>
+    <span id="status" class="status"></span>
+    <button id="btn-export" class="primary" disabled>輸出 PDF →</button>
+  </header>
+
+  <main id="drop-zone" class="drop-zone">
+    <div id="empty-hint" class="empty-hint">
+      <div class="empty-hint-title">把圖片或 PDF 拖到這裡</div>
+      <div class="empty-hint-sub">或點上方「+ 新增圖片 / PDF」</div>
+      <div class="empty-hint-sub">所有頁面會輸出為 A4 直式，圖片自動壓縮</div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <input id="file-input" type="file" accept="image/*,application/pdf" multiple hidden />
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div id="overlay-msg">處理中…</div>
+    </div>
+  </div>
+
+  <div id="divider-modal" class="overlay hidden">
+    <form id="divider-form" class="overlay-box pwd-box">
+      <div id="divider-modal-title" class="pwd-title">新增分隔頁</div>
+      <div class="pwd-file">分隔頁會以 A4 白底加置中標題輸出。可拖曳到任何位置。</div>
+      <input id="divider-input" type="text" class="pwd-input" placeholder="標題文字（例：文件 1）" autocomplete="off" maxlength="80" />
+      <div class="pwd-actions">
+        <button type="button" id="divider-cancel">取消</button>
+        <button type="submit" id="divider-ok" class="primary">確定</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="pwd-modal" class="overlay hidden">
+    <form id="pwd-form" class="overlay-box pwd-box">
+      <div class="pwd-title">這個 PDF 有密碼</div>
+      <div id="pwd-file" class="pwd-file"></div>
+      <div id="pwd-error" class="pwd-error hidden">密碼錯誤，請再試一次</div>
+      <input id="pwd-input" type="password" class="pwd-input" placeholder="輸入密碼" autocomplete="off" />
+      <label class="pwd-show">
+        <input id="pwd-show" type="checkbox" /> 顯示密碼
+      </label>
+      <div class="pwd-actions">
+        <button type="button" id="pwd-cancel">取消（略過此檔）</button>
+        <button type="submit" id="pwd-ok" class="primary">解鎖</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="../node_modules/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
